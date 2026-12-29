@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100f20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>바람의나라 사행 끊기 작전 - 무한 상자깡 프로그램</title>
+<meta name="description" content="한 번에 1개, 10개, 30개를 열 수 있는 결제 없는 비공식 1인용 상자 시뮬레이터입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffdb87' d='M23 2a15 15 0 1 0 7 21A14 14 0 0 1 23 2'/%3E%3Cpath fill='%23bc83ff' d='M22 8l3 5 5 2-5 2-3 5-2-5-5-2 5-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="wrap">
+  <header><h1 class="brand">
+    <svg viewBox="0 0 56 52" class="moon" aria-hidden="true"><defs><linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#fff2c2"/><stop offset="1" stop-color="#efae4b"/></linearGradient></defs>
+    <path fill="url(#gold)" d="M34 3A20 20 0 1 0 48 31C28 44 13 16 34 3Z"/><path d="m39 7 2.2 7.5L48 17l-6.8 2.5L39 27l-2.4-7.5L30 17l6.6-2.5ZM50 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#fff0b6"/>
+    <path d="M2 37h18c8 0 6-10 0-9-4 0-5 5-2 5M7 42h36c7 0 7-8 1-8-3 0-5 4-2 4M24 46h13" stroke="#ffdb8b" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>바람의나라 사행 끊기 작전 <span class="subname">- 무한 상자깡 프로그램</span></span></h1>
+    <nav>
+      <button class="forgeNav" data-act="forge" aria-label="7성 이상 장비 강화" title="7성 이상 장비 강화"><i data-i="hammer"></i><span>장비 강화</span><b id="forgeCount" hidden></b></button>
+      <button data-act="book" aria-label="보관함"><i data-i="box"></i><span>보관함</span></button>
+      <button data-act="history" aria-label="개봉 기록"><i data-i="history"></i><span>개봉 기록</span></button>
+      <b class="divider"></b><button id="sound" data-act="sound" aria-label="소리 끄기"><i data-i="sound"></i></button>
+      <button data-act="settings" aria-label="설정" title="설정"><i data-i="settings"></i></button>
+      <button data-act="rest" class="tea" aria-label="쉬어가기"><i data-i="tea"></i><span>쉬어가기</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="stage" aria-label="보물상자">
+      <div class="art"></div><div class="veil"></div>
+      <div class="title"><div class="chooser">
+        <button data-act="boxes" id="choose" title="상자 종류 선택"><span id="boxTitle">한가위대박상자</span><i data-i="down"></i></button>
+      </div><div class="sub"><button data-act="odds"><i data-i="info"></i><span id="type">모의 확률표</span></button><span class="dot"></span>
+      <button class="preview" data-act="preview"><i data-i="shine"></i><span id="previewTitle">신화 3개 미리보기</span></button></div></div>
+      <div class="base"><div class="shadow"></div><div class="rune"></div>
+      <button class="chest" data-act="single" aria-label="상자 1개 열기" tabindex="-1"><div class="jewel"></div></button></div>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <button id="reveal" data-act="dismiss" hidden aria-label="연출 닫기">
+        <span id="wheel"></span><span id="resultGem"><img id="dropIcon" alt=""></span>
+        <span id="ribbon"><span id="dropTag"></span><strong id="dropName"></strong><small>클릭하여 닫기</small></span>
+        <span id="multiResult" hidden><strong id="multiTitle"></strong><span id="multiGrid"></span><small>클릭하여 닫기</small></span>
+      </button>
+      <div id="controls">
+        <button class="open one" data-act="single"><i class="mini"></i>1개 열기</button>
+        <button class="open ten" data-act="ten"><i class="mini"></i>10개 열기</button>
+        <button class="open thirty" data-act="thirty"><i class="mini"></i>30개 열기</button>
+      </div>
+      <div class="corners"><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section id="tray">
+      <div class="row"><h2><i data-i="diamond"></i><span id="trayTitle">주요 아이템</span></h2>
+        <div class="stats"><span id="jades"></span><button data-act="odds">전체 확률표<i data-i="right"></i></button></div>
+      </div>
+      <div id="slots"></div>
+    </section>
+  </main>
+  <footer><div><i data-i="shield"></i><span>결제 없는 1인용</span><span class="dot"></span><span id="saved">이 브라우저에 저장</span></div>
+    <div><span id="total">총 0개 개봉</span><span class="dot"></span><i data-i="clock"></i><span id="timer">0분</span></div></footer>
+</div>
+<div class="sr" aria-live="polite" id="live"></div>
+<dialog id="modal" aria-labelledby="dlgTitle"><div id="panel"></div></dialog>
+<script src="data.js"></script>
+<script src="icons.js"></script>
+<script src="fx.js"></script>
+<script src="game.js"></script>
+<script src="forge-data.js"></script>
+<script src="forge.js"></script>
+<script src="events.js"></script>
+</body>
+</html>
