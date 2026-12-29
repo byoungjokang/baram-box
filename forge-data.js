@@ -38,7 +38,7 @@ function makeGear(o){
       }else if(family==='환웅'){
         rate=[15,10,5][level-7];material=level===7?'천제의결정':'천제의보물';
         if(level===9){
-          const part=base.slice(4),out=Object.keys(hwanFinal).find(k=>hwanFinal[k].split(' ').includes(part));
+          const part=base.replace(/^환웅의/,'').replace(/'$/,''),out=Object.keys(hwanFinal).find(k=>hwanFinal[k].split(' ').includes(part));
           target=out?"환인"+out+"'1성":"환인 장비'1성 (세부 명칭 미확인)"
         }
       }
