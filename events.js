@@ -1,5 +1,5 @@
 function settings(){
-  panel('settings','설정','<div class="row setting"><b>효과음</b><button data-act="soundPicker" class="basic">미리듣기 · 변경</button><button class="basic" data-act="sound" id="soundBtn">'+(state.sound?'켜짐':'꺼짐')+'</button></div><div class="row setting"><b>움직임 줄이기</b><button data-act="calm" id="calmBtn" class="basic">'+(state.calm?'켜짐':'꺼짐')+'</button></div><div class="row setting"><b>휴식 알림</b><select aria-label="휴식 알림" id="pace">'+[5,10,15,30].map(n=>'<option '+(n===state.pause?'selected':'')+' value="'+n+'">'+n+'분마다</option>').join('')+'</select></div><details><summary>확률 자료와 계산 방식</summary><p>한가위대박상자는 넥슨 고객지원 2026. 9. 24. 추가정보 안내(34732)의 326종과 개봉당 옥구슬 1개를 반영했습니다. 개별 확률은 자체 모의값입니다. 옥구슬은 기록용으로만 쌓이고 교환, 합성, 감정은 지원하지 않습니다.</p><p>황금뚝배기는 바람의나라 홈페이지 확률형 아이템의 1~9지역 보상표(2026. 4. 2. 수정)를 사용합니다. 공개 수치는 소수점 9자리까지 표시하고 반올림 오차는 전체 합으로 나눠 보정합니다.</p><p>개봉은 매번 독립입니다. 신화 장비는 넥슨 등급표를 참고했고, 일본 무기 9성은 8성을 기준으로 분류했습니다. 나머지 등급과 색상, 그림, 효과음은 이 시뮬레이터에서 정했습니다. 실제 게임의 결과를 예측할 수 없습니다.</p></details><details><summary>한가위 확률표 바꾸기</summary><p>아이템명과 퍼센트 수치를 쉼표나 탭으로 나눠 한 줄에 한 항목씩 붙여 넣으세요. 세 번째 열부터는 무시합니다. 누락과 중복이 없어야 하며 합계는 100%여야 합니다. 보유 수량은 유지됩니다.</p><div class="tools"><button class="basic" data-act="template">현재 표 채우기</button><button class="basic" data-act="original">모의값으로 복원</button></div><textarea id="raw" aria-label="확률표" rows="5" spellcheck="false" placeholder="황금장갑,1.25"></textarea><button data-act="apply" class="basic primary">검사 후 적용</button><p id="rateMsg" role="status"></p></details><details><summary>저장과 초기화</summary><p>연 파일과 브라우저에 따라 기록이 달라질 수 있어요. 시크릿 창을 닫거나 브라우저 데이터를 지우면 저장이 사라질 수 있습니다.</p><div class="tools"><button class="basic" data-act="clear">개봉 기록과 보관함 비우기</button></div></details>');
+  panel('settings','설정','<div class="row setting"><b>배경음악</b><button class="basic" data-act="music">음량 · 곡 선택</button></div><div class="row setting"><b>효과음</b><button data-act="soundPicker" class="basic">미리듣기 · 변경</button><button class="basic" data-act="sound" id="soundBtn">'+(state.sound?'켜짐':'꺼짐')+'</button></div><div class="row setting"><b>움직임 줄이기</b><button data-act="calm" id="calmBtn" class="basic">'+(state.calm?'켜짐':'꺼짐')+'</button></div><div class="row setting"><b>휴식 알림</b><select aria-label="휴식 알림" id="pace">'+[5,10,15,30].map(n=>'<option '+(n===state.pause?'selected':'')+' value="'+n+'">'+n+'분마다</option>').join('')+'</select></div><details><summary>확률 자료와 계산 방식</summary><p>한가위대박상자는 넥슨 고객지원 2026. 9. 24. 추가정보 안내(34732)의 326종과 개봉당 옥구슬 1개를 반영했습니다. 개별 확률은 자체 모의값입니다. 옥구슬은 기록용으로만 쌓이고 교환, 합성, 감정은 지원하지 않습니다.</p><p>황금뚝배기는 바람의나라 홈페이지 확률형 아이템의 1~9지역 보상표(2026. 4. 2. 수정)를 사용합니다. 공개 수치는 소수점 9자리까지 표시하고 반올림 오차는 전체 합으로 나눠 보정합니다.</p><p>개봉은 매번 독립입니다. 신화 장비는 넥슨 등급표를 참고했고, 일본 무기 9성은 8성을 기준으로 분류했습니다. 나머지 등급과 색상, 그림, 효과음은 이 시뮬레이터에서 정했습니다. 실제 게임의 결과를 예측할 수 없습니다.</p></details><details><summary>한가위 확률표 바꾸기</summary><p>아이템명과 퍼센트 수치를 쉼표나 탭으로 나눠 한 줄에 한 항목씩 붙여 넣으세요. 세 번째 열부터는 무시합니다. 누락과 중복이 없어야 하며 합계는 100%여야 합니다. 보유 수량은 유지됩니다.</p><div class="tools"><button class="basic" data-act="template">현재 표 채우기</button><button class="basic" data-act="original">모의값으로 복원</button></div><textarea id="raw" aria-label="확률표" rows="5" spellcheck="false" placeholder="황금장갑,1.25"></textarea><button data-act="apply" class="basic primary">검사 후 적용</button><p id="rateMsg" role="status"></p></details><details><summary>저장과 초기화</summary><p>연 파일과 브라우저에 따라 기록이 달라질 수 있어요. 시크릿 창을 닫거나 브라우저 데이터를 지우면 저장이 사라질 수 있습니다.</p><div class="tools"><button class="basic" data-act="clear">개봉 기록과 보관함 비우기</button></div></details>');
   $('pace').onchange=()=>{state.pause=Number($('pace').value);restAt=time;needRest=false;save()}
 }
 function applyRates(reset){
@@ -31,6 +31,7 @@ document.addEventListener('click',e=>{
   if(phase==='lifting')return;
   if(phase==='showing'&&!['dismiss','sound','rest'].includes(act))dismiss();
   switch(act){
+    case 'music':musicOptions(view==='settings');break;
     case 'soundPicker':soundPicker();break;
     case 'pickSound':pickSound(b.dataset.cue);break;
     case 'resetSound':customSounds.delete(b.dataset.cue);soundPicker();break;
@@ -67,6 +68,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('visibilitychange',()=>{last=performance.now();fx()});
 read();selectZone(state.zone);
+if(typeof Audio!=='undefined')musicInit();
 setInterval(syncTime,1000);
 
 

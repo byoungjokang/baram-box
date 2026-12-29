@@ -25,7 +25,7 @@ function save(){
   $('saved').textContent=storable?'이 브라우저에 저장':'저장 불가 · 임시 기록'
 }
 function syncSound(){
-  $('sound').innerHTML=ico(state.sound?'sound':'mute');$('sound').title=state.sound?'소리 끄기':'소리 켜기';$('sound').setAttribute('aria-label',$('sound').title)
+  $('sound').innerHTML=ico(state.sound?'sound':'mute');$('sound').title=state.sound?'효과음 끄기':'효과음 켜기';$('sound').setAttribute('aria-label',$('sound').title)
 }
 function colors(o){return '--color:'+rankColors[o.rank]+';--tint:'+rankTints[o.rank]}
 function tile(o){return '<span class="tile" style="'+colors(o)+'"><img alt="" src="'+sprite(o.name)+'"></span>'}

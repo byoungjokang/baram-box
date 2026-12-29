@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const paths={
+ music:'<path d="M9 17.5v-12L21 3v12M9 9l12-2.5"/><ellipse cx="5.6" cy="17.7" rx="3.4" ry="2.8"/><ellipse cx="17.6" cy="15.2" rx="3.4" ry="2.8"/>',
  hammer:'<path d="m3 20 10-10 2 2L5 22l-2-2ZM8 6l4-4 10 10-4 4L8 6ZM4 3v4M2 5h4m11 13v4m-2-2h4"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/>',
  tea:'<path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M3 22h16M7 5V2m5 3V2"/>',

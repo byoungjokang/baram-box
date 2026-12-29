@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#100f20">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>상자깡 프로그램 - From. 뱅조</title>
 <meta property="og:title" content="상자깡 프로그램 - From. 뱅조">
 <meta name="description" content="한 번에 1개, 10개, 30개를 열 수 있는 결제 없는 비공식 1인용 상자 시뮬레이터입니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffdb87' d='M23 2a15 15 0 1 0 7 21A14 14 0 0 1 23 2'/%3E%3Cpath fill='%23bc83ff' d='M22 8l3 5 5 2-5 2-3 5-2-5-5-2 5-2z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="game.css?v=d032324b08">
+<link rel="stylesheet" href="game.css?v=7b407a4ee4">
 </head>
 <body>
 <div class="wrap">
@@ -22,7 +22,9 @@
       <button class="forgeNav" data-act="forge" aria-label="7성 이상 장비 강화" title="7성 이상 장비 강화"><i data-i="hammer"></i><span>장비 강화</span><b id="forgeCount" hidden></b></button>
       <button data-act="book" aria-label="보관함"><i data-i="box"></i><span>보관함</span></button>
       <button data-act="history" aria-label="개봉 기록"><i data-i="history"></i><span>개봉 기록</span></button>
-      <b class="divider"></b><button id="sound" data-act="sound" aria-label="소리 끄기"><i data-i="sound"></i></button>
+      <b class="divider"></b>
+      <button id="musicMenu" data-act="music" aria-label="배경음악 설정" title="배경음악 설정"><i data-i="music"></i></button>
+      <button id="sound" data-act="sound" aria-label="효과음 끄기"><i data-i="sound"></i></button>
       <button data-act="settings" aria-label="설정" title="설정"><i data-i="settings"></i></button>
       <button data-act="rest" class="tea" aria-label="쉬어가기"><i data-i="tea"></i><span>쉬어가기</span></button>
     </nav>
@@ -63,10 +65,11 @@
 <dialog id="modal" aria-labelledby="dlgTitle"><div id="panel"></div></dialog>
 <script src="data.js?v=22e3f43195"></script>
 <script src="icons.js?v=2ce4722ad0"></script>
-<script src="fx.js?v=673e1788f5"></script>
-<script src="game.js?v=24fe1b5700"></script>
+<script src="fx.js?v=dda012362d"></script>
+<script src="game.js?v=6db4985131"></script>
 <script src="forge-data.js?v=13f2fbcf34"></script>
 <script src="forge.js?v=3582f779e2"></script>
-<script src="events.js?v=49ddc29acb"></script>
+<script src="music.js?v=c1cdbbc8ab"></script>
+<script src="events.js?v=d6f0bec5f7"></script>
 </body>
 </html>

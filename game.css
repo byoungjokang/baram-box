@@ -336,3 +336,32 @@ dialog.wide{width:min(940px,95vw);background:linear-gradient(130deg,#1e1b32,#131
   .route{margin-top:10px;padding-top:8px}.routeLine{line-height:1.65}
   .forgeAction{height:40px}
 }
+
+#musicMenu{position:relative;color:#c5b8d3}
+#musicMenu.on{color:#ffdf99}
+#musicMenu.on:after{content:"";position:absolute;right:3px;bottom:7px;width:5px;height:5px;border-radius:50%;background:#f3ca74;box-shadow:0 0 6px #fcba53}
+#musicMenu.off:before{content:"";position:absolute;background:currentColor;width:23px;height:1.5px;transform:rotate(47deg);box-shadow:0 -2px #171529}
+.musicCard,.musicMix{display:flex;align-items:center;gap:15px}
+.musicCard{background:linear-gradient(125deg,#3c2f50,#231e38);border:1px solid #554362;border-radius:12px;padding:18px}
+.musicBadge{display:grid;place-items:center;border-radius:50%;border:1px solid #987553;color:#ffdc94;background:radial-gradient(ellipse at 45% 80%,#4a2f4e,#171124);width:52px;height:52px;flex-shrink:0}
+.musicLabel{flex:1;min-width:0}
+.musicLabel strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 20px/1.5 var(--serif);color:#ffe1a7}
+.musicLabel small{display:block;font-size:13px;color:#d3c2e9}
+#musicSwitch{flex-shrink:0;color:#f9dfb4;border-color:#927150}
+#musicSwitch.playing{background:#241d38}
+.musicMix{margin:20px 2px 16px}
+#musicLevel{appearance:none;flex:1;height:28px;background:transparent;cursor:pointer;padding:0;border:0;min-width:50px;accent-color:#ffdd97}
+#musicLevel::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:linear-gradient(90deg,#e9b57f,#ffdc95 var(--amount),#494364 var(--amount))}
+#musicLevel::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-5.5px;background:#ffdfa0;border:2px solid #fff1d2;box-shadow:0 1px 4px #1c1024}
+#musicValue{width:46px;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+#musicNote{color:#d9c1f5}
+@media(min-width:801px) and (max-width:1000px){nav{gap:6px}nav button{padding-inline:3px}}
+@media(min-width:661px) and (max-width:825px){nav button[data-act=book] span{display:none}}
+@media(min-width:481px) and (max-width:543px){nav .forgeNav span{display:none}}
+@media(max-width:480px){
+  nav{width:min(100%,430px)}nav button,nav .tea{padding-inline:4px}
+  .musicCard{gap:9px;padding:13px 10px}.musicBadge{width:36px;height:36px}.musicBadge svg{width:20px}
+  #musicSwitch{padding:8px;font-size:13px}.musicLabel strong{font-size:17px}.musicLabel small{font-size:11px}
+}
+@media(max-width:385px){nav [data-act=history] span{display:none}}
+@media(max-width:324px){nav [data-act=book] span{display:none}}
