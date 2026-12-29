@@ -39,7 +39,6 @@ document.addEventListener('click',e=>{
     case 'chooseGear':chooseGear(id);break;
     case 'copy':changeCopy(id);break;
     case 'enhance':tryUpgrade();break;
-    case 'showFX':previewUpgrade(id);break;
     case 'forgeTab':setForgeTab(id);break;
     case 'single':play(1);break;
     case 'ten':play(10);break;
@@ -60,7 +59,7 @@ document.addEventListener('click',e=>{
     case 'original':applyRates(true);break;
     case 'apply':applyRates(false);break;
     case 'clear':panel('clear','기록 초기화','<p>모든 개봉 기록과 보관함, 7성 이상 획득 목록과 강화 기록, 옥구슬을 지울까요? 지운 기록은 복구할 수 없어요. 설정과 사용자 확률표는 유지됩니다.</p><div class="tools"><button class="basic primary" data-act="settings">취소</button><button class="basic" data-act="confirm">모든 기록 삭제</button></div>');break;
-    case 'confirm':state.records=[];state.counts=blank().counts;state.upgrades={};save();recent();update();resume();break;
+    case 'confirm':state.records=[];state.counts=blank().counts;state.upgrades={};state.free={};state.lastFree='';save();recent();update();resume();break;
     case 'rest':rest();break;
     case 'finish':panel('rest','휴식 중','<div class="rest">'+ico('tea',40)+'<h3>오늘은 여기까지</h3><p>이 창을 닫아도 됩니다.</p><div class="tools"><button class="basic" data-act="close">휴식 마치기</button></div></div>');break;
     case 'close':resume();break;

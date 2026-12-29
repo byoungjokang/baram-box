@@ -1,6 +1,6 @@
 const KEY='moon-vault.local.v2',dlg=$('modal'),stage=$('stage');
 const blank=()=>({zone:0,sound:true,calm:matchMedia('(prefers-reduced-motion: reduce)').matches,pause:10,
-  records:[],counts:tables.map(t=>t.map(()=>0)),rates:null,upgrades:{}});
+  records:[],counts:tables.map(t=>t.map(()=>0)),rates:null,upgrades:{},free:{},lastFree:''});
 let state=blank(),draw,phase='idle',shown=[],time=0,restAt=0,last=performance.now(),needRest=false,view=null,storable=true;
 const list=()=>tables[state.zone],stock=()=>state.counts[state.zone],fmt=n=>n.toLocaleString('ko-KR'),sum=a=>a.reduce((s,n)=>s+n,0),total=()=>state.counts.reduce((s,a)=>s+sum(a),0);
 const nameOf=z=>z?'황금뚝배기 '+z+'지역':'한가위대박상자';
@@ -14,6 +14,8 @@ function read(){
     state.pause=[5,10,15,30].includes(s.pause)?s.pause:10;
     state.counts=s.counts;
     readUpgrades(s.upgrades);
+    readFree(s.free);
+    if(freeIndex.has(s.lastFree))state.lastFree=s.lastFree;
     state.records=Array.isArray(s.records)?s.records.filter(o=>tables[o.z]&&Number.isInteger(o.z)&&Number.isFinite(o.at)&&Array.isArray(o.ids)&&[1,10,30].includes(o.ids.length)&&o.ids.every(i=>Number.isInteger(i)&&tables[o.z][i])).slice(0,100):[];
     if(validRates(s.rates)){state.rates=s.rates;assignRates(s.rates)}
   }catch{storable=false}

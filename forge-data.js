@@ -26,12 +26,12 @@ function makeGear(o){
     [8,4,4,4,2,1,1].forEach((rate,i)=>extend(base+stages[i+1],parseInt(stages[i+1]),'신수의정수',rate))
   }else if(family!=='기타'){
     for(let level=stars;level<10;level++){
-      let target=base+(level+1)+'성',rate=level===8?15:10,material;
+      let target=base+(level+1)+'성',rate=[20,15,10][level-7],material;
       if(family==='용'){
-        if(/^용.제[팔구]/.test(name))target=name.replace(/제[팔구]/,level===8?'제구':'제십');
-        material='은나무가지'
+        if(/^용.제[칠팔구]/.test(name))target=name.replace(/제[칠팔구]/,'제'+['팔','구','십'][level-7]);
+        material=level===7?'은나무결정':'은나무가지'
       }else if(family==='타계'){
-        material='거마족의혼'
+        material=level===7?'거마족의결정':'거마족의혼'
       }else if(family==='일본'){
         rate=[20,10,5][level-7];material=level===7?'태염신의결정':'태염신의보물';
         if(level===9)target="극'"+base
@@ -56,6 +56,29 @@ tables.forEach((table,z)=>table.forEach(o=>{
   }
   equipmentList[gearIndex.get(o.name)].locations.push([z,o.id])
 }));
+// Free equipment follows the same paths, independently of inventory and opening counts.
+const freeList=[],freeIndex=new Map();
+for(const g of equipmentList){
+  if(g.steps.length<2)continue;
+  const start=g.name.replace(/\d+성$/,'7성').replace(/^([용].제)[팔구]/,'$1칠');
+  if(freeIndex.has(start))continue;
+  const chain=makeGear({name:start,stars:7,rank:g.rank});
+  for(const level of [7,8,9]){
+    const steps=chain.steps.slice(chain.steps.findIndex(s=>s.level===level));
+    const id=freeList.length,name=steps[0].name;
+    freeIndex.set(name,id);
+    freeList.push({...chain,id,name,steps})
+  }
+}
+function readFree(record){
+  if(!record||typeof record!=='object')return;
+  for(const [name,p] of Object.entries(record)){
+    const g=freeList[freeIndex.get(name)];
+    if(!g||!p||!Number.isInteger(p.step)||!g.steps[p.step]||!Number.isInteger(p.damage)||
+      p.damage<0||p.damage>3||!Number.isSafeInteger(p.attempts)||p.attempts<0)continue;
+    state.free[name]={step:p.step,damage:p.damage,attempts:p.attempts}
+  }
+}
 function gearCount(g){return g.locations.reduce((n,[z,id])=>n+state.counts[z][id],0)}
 function gearStock(){
   return equipmentList.map(g=>({...g,count:gearCount(g)})).filter(g=>g.count)
@@ -79,7 +102,7 @@ function gearProgress(g,copy){return state.upgrades[g.name]?.[copy]??{step:0,dam
 function rollGear(g,p,random=uniform){
   const stage=g.steps[p.step];
   if(!stage.target)return null;
-  if(p.damage===3)return {outcome:'restore',next:{...p,damage:0}};
+  if(p.damage===3)p={...p,damage:0};
   const [win,chip,rust]=stage.rates,r=random()*100;
   const next={...p,attempts:p.attempts+1};
   let outcome;

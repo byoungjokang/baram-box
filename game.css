@@ -224,6 +224,11 @@ nav .forgeNav{color:#f3cdff;gap:5px}
 @media(min-width:481px) and (max-width:620px){.brand .subname{display:block;font-size:.8em}}
 @media(min-width:661px) and (max-width:745px){.brand .subname{display:block;font-size:.8em}}
 @media(max-width:480px){.brand{font-size:19px}}
+#startLevel{margin-left:auto;padding:7px 10px;color:#ffdfa9}
+@media(max-width:480px){
+ .forgeTabs{gap:3px}.wide .forgeTabs button{font-size:12px;padding:6px}
+ #startLevel{padding:5px;font-size:12px;max-width:83px}
+}
 #forgeCount{background:#51366c;font:600 11px/1.6 sans-serif;min-width:18px;padding:0 4px;border-radius:10px}
 .cueRow{display:flex;align-items:center;gap:8px;margin-block:12px}
 .cueRow small{margin-right:auto}
@@ -280,9 +285,7 @@ dialog.wide{width:min(940px,95vw);background:linear-gradient(130deg,#1e1b32,#131
 .material{margin:10px 0;color:#cbc2e2;font-size:14px}
 .material b{font-size:18px;color:#ffe4ab;vertical-align:-1px}
 .forgeAction{width:100%;height:45px;background:linear-gradient(#714d98,#432a63);box-shadow:inset 0 0 0 2px #412258;border:1px solid #cea2ed;border-radius:9px;color:#fff4d9;font-weight:750}
-.forgeAction.restore{background:linear-gradient(#367973,#234144);border-color:#88d6c6;box-shadow:inset 0 0 0 2px #133639}
-.forgeAction:hover,.samples button:hover{filter:brightness(1.15)}
-.samples button{flex:1;border:1px solid #ffffff26;background:#312b45;border-radius:8px;padding:10px 4px;font-size:14px;font-weight:650}
+.forgeAction:hover{filter:brightness(1.15)}
 #bench button:disabled{opacity:.65;cursor:default}
 #bench .hint,.none{margin:12px 0;font-size:13px}
 .route{border-top:1px solid #46395d;margin-top:14px;padding-top:10px;font-size:13px;text-align:left}
