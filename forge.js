@@ -45,7 +45,14 @@ function fillGearList(filter=false){
   $('mapTab').setAttribute('aria-pressed',guideMode);
   $('bench').hidden=matches.length===0;
   if(!matches.length&&all.length===0)$('bench').innerHTML='';
-  if(!filter&&matches.length)box.querySelector?.('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  if(!filter&&matches.length){
+    const current=box.querySelector?.('[aria-pressed=true]');
+    if(current){
+      const frame=box.getBoundingClientRect(),r=current.getBoundingClientRect();
+      box.scrollTop+=Math.min(0,r.top-frame.top)+Math.max(0,r.bottom-frame.bottom);
+      box.scrollLeft+=Math.min(0,r.left-frame.left)+Math.max(0,r.right-frame.right);
+    }
+  }
 }
 function chooseGear(id){chosen=id;serial=1;resetBench();fillGearList()}
 function changeCopy(dir){
@@ -77,10 +84,20 @@ function showImpact(g,p,result){
   const mark=++screenCode;
   const {outcome,next}=result;
   const from=g.steps[p.step].name,to=g.steps[next.step].name;
-  const desc=outcome==='success'?from+' → '+to:outcome==='damage'?'손상 '+next.damage+'회 · 강화 가능':outcome==='rust'?(p.damage===2?'복원 후 강화 가능':'동일 장비로 복원 가능'):outcome==='restore'?'손상과 부식이 사라졌습니다.':'현재 유물이 유지됩니다.';
+  const desc=outcome==='success'?from+' → '+to:outcome==='damage'?(next.damage===2?'손상 2회 · 한 번 더 손상되면 부식됩니다.':'손상 1회 · 강화 가능'):outcome==='rust'?'동일 장비로 복원 가능':outcome==='restore'?'손상과 부식이 사라졌습니다.':'현재 유물이 유지됩니다.';
   synth(outcome==='restore'?1:outcome);
   if(!guideMode)fillGearList();
   paintBench({outcome,desc,to});
+  const scroller=dlg.querySelector?.('.body');
+  if(scroller){
+    const bounds=scroller.getBoundingClientRect(),top=$('bench').getBoundingClientRect().top;
+    const action=$('bench').querySelector('.forgeAction,.samples,.material:last-child');
+    const bottom=(action?.getBoundingClientRect().bottom??top)+10;
+    const gap=bounds.top+6-top;
+    if(gap>0||bottom>bounds.bottom){
+      scroller.scrollTop+=bottom-top<bounds.height-16?Math.min(-gap,bottom-bounds.bottom):top-bounds.top;
+    }
+  }
   setTimeout(()=>{
     if(mark!==screenCode||view!=='forge')return;
     forgeLock=false;
@@ -99,7 +116,7 @@ function paintBench(fxResult){
   const mode=fxResult?.outcome||'';
   const copies=!guideMode&&count>1?'<div class="copySelect"><button aria-label="이전 장비" data-act="copy" data-id="-1">‹</button>'+serial+' / '+fmt(count)+'<button aria-label="다음 장비" data-act="copy" data-id="1">›</button></div>':'';
   let html='<div class="workTop"><small>'+g.family+' · '+(guideMode?'도감 미리보기 · 저장 안 됨':gearState(p,s)+' · '+fmt(p.attempts)+'회 시도')+'</small>'+copies+'</div>';
-  html+=emblem(fxResult?.to||s.name,mode)+'<div class="verdict '+mode+'" role="status">'+(mode?'<strong>'+resultText[mode]+'</strong><small>'+fxResult.desc+'</small>':'<strong>'+s.name+'</strong><small>'+(isRust?'부식 상태 · 복원 필요':s.target?'다음 단계　'+s.target:'최종 단계')+'</small>')+'</div>';
+  html+=emblem(fxResult?.to||s.name,mode)+'<div class="verdict '+(mode||'ready')+'" role="status">'+(mode?'<strong>'+resultText[mode]+'</strong><small>'+fxResult.desc+'</small>':'<strong>'+s.name+'</strong><small>'+(isRust?'부식 상태 · 복원 필요':s.target?'다음 단계　'+s.target:'최종 단계')+'</small>')+'</div>';
   if(s.target){
     if(isRust){
       html+='<p class="material">'+s.name+' · 복원 재료 <b>∞</b></p><button class="forgeAction restore" data-act="enhance">무료 복원 · 100%</button>'

@@ -1,4 +1,4 @@
-# 바람의나라 사행 끊기 작전 - 무한 상자깡 프로그램
+# 상자깡 프로그램 - From. 뱅조
 
 [브라우저에서 열기](https://byoungjokang.github.io/baram-box/)
 
